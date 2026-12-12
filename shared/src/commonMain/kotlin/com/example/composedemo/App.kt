@@ -1,11 +1,13 @@
 package com.example.composedemo
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -19,21 +21,29 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import composedemo.shared.generated.resources.Res
+import composedemo.shared.generated.resources.eg
+import composedemo.shared.generated.resources.fr
+import composedemo.shared.generated.resources.id
+import composedemo.shared.generated.resources.jp
+import composedemo.shared.generated.resources.mx
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.format
 import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
 import kotlin.time.Clock
 
-data class Country(val name: String, val zone: TimeZone)
+data class Country(val name: String, val zone: TimeZone, val image: DrawableResource)
 
 fun defaultCountries() = listOf(
-    Country("Japan", TimeZone.of("Asia/Tokyo")),
-    Country("France", TimeZone.of("Europe/Paris")),
-    Country("Mexico", TimeZone.of("America/Mexico_City")),
-    Country("Indonesia", TimeZone.of("Asia/Jakarta")),
-    Country("Egypt", TimeZone.of("Africa/Cairo")),
+    Country("Japan", TimeZone.of("Asia/Tokyo"), Res.drawable.jp),
+    Country("France", TimeZone.of("Europe/Paris"), Res.drawable.fr),
+    Country("Mexico", TimeZone.of("America/Mexico_City"), Res.drawable.mx),
+    Country("Indonesia", TimeZone.of("Asia/Jakarta"), Res.drawable.id),
+    Country("Egypt", TimeZone.of("Africa/Cairo"), Res.drawable.eg),
 )
 
 @Composable
@@ -65,6 +75,13 @@ fun App(countries: List<Country> = defaultCountries()) {
                         countries.forEach { country ->
                             DropdownMenuItem(
                                 text = { Text(country.name) },
+                                leadingIcon = {
+                                    Image(
+                                        painter = painterResource(country.image),
+                                        modifier = Modifier.size(50.dp),
+                                        contentDescription = "${country.name} flag"
+                                    )
+                                },
                                 onClick = {
                                     timeAtLocation = currentTimeAt(country)
                                     showCountries = false
